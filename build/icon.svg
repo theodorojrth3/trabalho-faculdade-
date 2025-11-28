@@ -1,0 +1,23 @@
+<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="256" height="256" rx="40" fill="#2563eb"/>
+  
+  <!-- Icon: Store/Shop -->
+  <g transform="translate(48, 48)">
+    <!-- Building -->
+    <rect x="20" y="80" width="120" height="100" fill="#ffffff" stroke="#1e40af" stroke-width="3"/>
+    
+    <!-- Awning -->
+    <path d="M 10 80 L 80 60 L 150 80 L 140 95 L 80 75 L 20 95 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+    
+    <!-- Door -->
+    <rect x="65" y="120" width="30" height="60" fill="#1e40af"/>
+    
+    <!-- Windows -->
+    <rect x="30" y="100" width="25" height="25" fill="#93c5fd"/>
+    <rect x="105" y="100" width="25" height="25" fill="#93c5fd"/>
+    
+    <!-- Letters THV -->
+    <text x="80" y="50" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#ffffff" text-anchor="middle">THV</text>
+  </g>
+</svg>

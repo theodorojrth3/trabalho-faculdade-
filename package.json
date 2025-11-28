@@ -1,0 +1,95 @@
+{
+  "name": "thv-v1",
+  "version": "1.0.0",
+  "description": "Sistema de gestÃ£o de loja de roupas - Controle completo de estoque, vendas e relatÃ³rios",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "THV",
+    "email": "contato@thv.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/thv/gestao-loja",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thv/gestao-loja.git"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "dev:renderer": "cd src/renderer && npm run dev",
+    "dev:electron": "wait-on http://localhost:5174 && cross-env NODE_ENV=development electron .",
+    "build": "npm run build:renderer && cross-env ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES=true electron-builder",
+    "build:renderer": "cd src/renderer && npm run build",
+    "build:win": "npm run build:renderer && cross-env ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES=true electron-builder --win",
+    "build:portable": "npm run build:renderer && cross-env ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES=true electron-builder --win portable",
+    "start": "electron .",
+    "postinstall": "node scripts/setup-sqlite.js"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.9.1",
+    "node-abi": "^3.83.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.thv.gestao-loja",
+    "productName": "THV Sistema de GestÃ£o",
+    "copyright": "Copyright Â© 2025 THV",
+    "npmRebuild": false,
+    "buildDependenciesFromSource": false,
+    "nodeGypRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/main/**/*",
+      "src/renderer/dist/**/*",
+      "package.json",
+      "node_modules/sqlite3/**/*",
+      "!src/renderer/src/**/*",
+      "!src/renderer/node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}-Setup.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "THV GestÃ£o Loja",
+      "deleteAppDataOnUninstall": false,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "license": "LICENSE.txt",
+      "language": "1046"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    },
+    "asarUnpack": [
+      "node_modules/sqlite3/**/*"
+    ]
+  }
+}
